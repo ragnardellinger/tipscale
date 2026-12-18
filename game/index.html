@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIPSCALE — every card tips the brass scale</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1e24;color:#f3e9d2;font-family:Georgia,'Times New Roman',serif;overflow:hidden;height:100vh}
+#app{height:100vh;display:flex;flex-direction:column;background:radial-gradient(1100px 620px at 50% 38%,#17414d 0%,#0e2a33 55%,#08181e 100%)}
+header{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:2px solid #b08a3e66;background:#08181ecc}
+.logo{font-size:30px;letter-spacing:4px;color:#e8c476;font-weight:bold}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:#9fc4bd;font-weight:normal}
+.fighter{flex:1}
+.fighter .nm{font-size:15px;letter-spacing:1px}
+.bar{height:14px;background:#0008;border:1px solid #b08a3e;border-radius:7px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c0392b,#e8c476);transition:width .5s}
+.fighter.r{text-align:right}.fighter.r .bar i{background:linear-gradient(90deg,#e8c476,#2e9e7b);margin-left:auto}
+.life{font-size:22px;color:#e8c476;font-weight:bold}
+#oppHand{display:flex;justify-content:center;gap:10px;padding:10px 0 2px;min-height:118px}
+#stage{flex:1;position:relative;min-height:300px}
+#beamWrap{position:absolute;left:50%;top:8px;width:760px;height:250px;margin-left:-380px}
+#beam{position:absolute;left:30px;right:30px;top:34px;height:10px;border-radius:5px;background:linear-gradient(180deg,#f0d48a,#a67c2e);transform-origin:50% 50%;transition:transform .8s cubic-bezier(.34,1.4,.5,1);box-shadow:0 3px 8px #000a}
+#beam:before,#beam:after{content:"";position:absolute;top:-7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#a67c2e)}
+#beam:before{left:-8px}#beam:after{right:-8px}
+#pillar{position:absolute;left:50%;top:20px;width:16px;height:190px;margin-left:-8px;background:linear-gradient(90deg,#8a6420,#e8c476,#8a6420);border-radius:6px}
+#pivot{position:absolute;left:50%;top:16px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0bc,#b08a3e 70%);border:3px solid #6e4f14;z-index:3}
+#base{position:absolute;left:50%;bottom:6px;width:300px;height:26px;margin-left:-150px;background:linear-gradient(180deg,#b08a3e,#6e4f14);border-radius:8px 8px 4px 4px}
+.pan{position:absolute;top:44px;width:250px;text-align:center;transition:transform .8s cubic-bezier(.34,1.4,.5,1);cursor:pointer}
+.pan.left{left:0}.pan.right{right:0}
+.chains{height:74px;position:relative}
+.chains:before,.chains:after{content:"";position:absolute;top:0;width:4px;height:84px;background:#e8c476;opacity:.95}
+.chains:before{left:34px;transform:rotate(24deg);transform-origin:top}
+.chains:after{right:34px;transform:rotate(-24deg);transform-origin:top}
+.dish{height:34px;border-radius:0 0 125px 125px/0 0 34px 34px;background:linear-gradient(180deg,#f0d48a,#8a6420);border:2px solid #6e4f14;box-shadow:0 10px 18px #000b;position:relative}
+.panCards{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:flex-end}
+.mini{width:44px;height:62px;margin:0 -7px;background:#fdf6e0;color:#20303a;border-radius:6px;border:2px solid #b08a3e;font-weight:bold;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 6px #0009}
+.mini small{font-size:15px}
+.wt{font-size:54px;font-weight:bold;color:#ffe9a8;text-shadow:0 3px 0 #6e4f14,0 6px 14px #000;margin-top:2px;line-height:1}
+.wt.over{color:#ff6b57}.wt small{font-size:16px;color:#9fc4bd;letter-spacing:2px}
+.panLabel{font-size:13px;letter-spacing:3px;color:#9fc4bd}
+#msg{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:21px;color:#ffe9a8;background:#08181ed9;border:1px solid #b08a3e;border-radius:20px;padding:6px 22px;white-space:nowrap}
+#myHand{display:flex;justify-content:center;gap:14px;padding:8px 0 4px;min-height:172px}
+.card{width:112px;height:158px;background:linear-gradient(160deg,#fffaf0,#f3e5c3);color:#20303a;border-radius:12px;border:3px solid #b08a3e;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 16px #000a;padding:8px}
+.card:hover{transform:translateY(-14px) rotate(-1deg)}
+.card.sel{transform:translateY(-22px);border-color:#ffe9a8;box-shadow:0 0 0 4px #e8c476,0 16px 24px #000c}
+.card .v{font-size:44px;font-weight:bold;line-height:1}
+.card .s{font-size:34px;line-height:1.1}
+.card .pw{position:absolute;left:6px;right:6px;bottom:8px;font-size:11.5px;letter-spacing:.5px;text-align:center;background:#20303a;color:#ffe9a8;border-radius:6px;padding:4px 2px;font-family:Verdana,sans-serif}
+.card.anchor{color:#8a3b12}.card.feather{color:#1d6f8e}.card.coin{color:#8a6420}.card.leaf{color:#2e7d4f}
+.ocard{width:74px;height:104px;background:linear-gradient(160deg,#fffaf0,#e9d9b4);color:#20303a;border-radius:9px;border:2px solid #b08a3e;padding:5px;box-shadow:0 6px 12px #000a}
+.ocard .v{font-size:28px;font-weight:bold;line-height:1}.ocard .s{font-size:22px}
+.ocard .pw{font-size:9px;font-family:Verdana,sans-serif;background:#20303a;color:#ffe9a8;border-radius:4px;text-align:center;padding:2px;margin-top:3px}
+footer{display:flex;justify-content:center;gap:14px;align-items:center;padding:8px 0 14px}
+button{font-family:Georgia,serif;font-size:18px;letter-spacing:1px;background:linear-gradient(180deg,#e8c476,#a67c2e);color:#241a05;border:2px solid #6e4f14;border-radius:10px;padding:10px 26px;cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}
+.hint{color:#9fc4bd;font-size:14px}
+.overlay{position:absolute;inset:0;background:#06141ae8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;text-align:center;padding:20px}
+.overlay h1{font-size:84px;letter-spacing:10px;color:#e8c476;text-shadow:0 4px 0 #6e4f14,0 10px 30px #000}
+.overlay h2{font-size:26px;color:#f3e9d2;font-weight:normal;max-width:820px;line-height:1.45}
+.overlay .rules{display:flex;gap:14px}
+.overlay .rules div{background:#0e2a33;border:1px solid #b08a3e;border-radius:12px;padding:14px 18px;font-size:16px;max-width:250px;line-height:1.4}
+.overlay .rules b{color:#ffe9a8;font-size:19px}
+.hidden{display:none!important}
+#ladder{display:flex;gap:8px;justify-content:center}
+#ladder span{border:1px solid #b08a3e;border-radius:14px;padding:3px 9px;font-size:11.5px;white-space:nowrap;color:#9fc4bd}
+#ladder span.on{background:#e8c476;color:#241a05;font-weight:bold}
+#ladder span.done{color:#2e9e7b;border-color:#2e9e7b}
+</style></head><body>
+<div id="app">
+<header>
+ <div class="fighter"><div class="nm" id="oppName">THE ASSAYER</div><div class="bar"><i id="oppBar"></i></div></div>
+ <div class="life" id="oppLife">24</div>
+ <div class="logo">TIPSCALE<small>EVERY CARD TIPS THE BRASS SCALE</small></div>
+ <div class="life" id="myLife">24</div>
+ <div class="fighter r"><div class="nm">YOU · ROUND <span id="roundNo">1</span></div><div class="bar"><i id="myBar"></i></div></div>
+</header>
+<div id="oppHand"></div>
+<div id="stage">
+ <div id="beamWrap">
+  <div id="pillar"></div><div id="base"></div><div id="beam"></div><div id="pivot"></div>
+  <div class="pan left" id="panL" title="Drop the selected card on the rival's pan">
+    <div class="chains"></div>
+    <div class="dish"><div class="panCards" id="panCardsL"></div></div>
+    <div class="wt" id="wtL">0<small> / 21</small></div><div class="panLabel" id="labelL">RIVAL'S PAN</div>
+  </div>
+  <div class="pan right" id="panR" title="Drop the selected card on your pan">
+    <div class="chains"></div>
+    <div class="dish"><div class="panCards" id="panCardsR"></div></div>
+    <div class="wt" id="wtR">0<small> / 21</small></div><div class="panLabel">YOUR PAN</div>
+  </div>
+ </div>
+ <div id="msg">Pick a card, then choose a pan.</div>
+</div>
+<div id="myHand"></div>
+<footer>
+ <button id="standBtn">⚖ STAND</button>
+ <span class="hint">Click a card → click a pan. Heavier pan wins the round; past <b>21</b> it crashes. Keys 1–5, ← rival pan, → your pan, S stand.</span>
+ <button id="soundBtn">SOUND ON</button>
+</footer>
+<div class="overlay hidden" id="overlay"></div>
+</div>
+<script>
+"use strict";
+const SUITS=[
+ {id:"anchor",sym:"⚓",name:"ANCHOR",pw:"HEAVY +2",col:"#8a3b12"},
+ {id:"feather",sym:"🪶",name:"FEATHER",pw:"LIGHT −2",col:"#1d6f8e"},
+ {id:"coin",sym:"◉",name:"COIN",pw:"DRAW 1",col:"#8a6420"},
+ {id:"leaf",sym:"❧",name:"LEAF",pw:"SHED TOP",col:"#2e7d4f"}];
+const RIVALS=[
+ {name:"PIP THE PORTER",life:16,skill:.25,limit:21,quip:"Mind the beam, friend."},
+ {name:"MARA OF THE MARKET",life:18,skill:.35,limit:21,quip:"Everything has a price in weight."},
+ {name:"BROTHER BELL",life:20,skill:.45,limit:21,quip:"The bell tolls at twenty-two."},
+ {name:"THE TWINS' LEDGER",life:20,skill:.55,limit:21,quip:"We count both pans. Always."},
+ {name:"CAPTAIN COUNTERWEIGHT",life:22,skill:.65,limit:21,quip:"I have sunk heavier ships."},
+ {name:"MADAME FULCRUM",life:24,skill:.75,limit:21,quip:"Balance is just violence, paused."},
+ {name:"THE QUIET ASSAYER",life:26,skill:.85,limit:20,quip:"Your pan sings off-key."},
+ {name:"THE GRAND ASSAYER",life:30,skill:.95,limit:19,quip:"I weigh kings for a living."}];
+let seed=7; const q=new URLSearchParams(location.search);
+if(q.get("seed"))seed=+q.get("seed");
+function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const weight=c=>Math.max(1,c.v+(c.suit.id==="anchor"?2:c.suit.id==="feather"?-2:0));
+let G=null,sound=true,AC=null;
+function tone(f,d=.12,type="sine",g=.12){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function newDeck(){const d=[];for(const s of SUITS)for(let v=1;v<=10;v++)d.push({v,suit:s});return shuffle(d)}
+function startMatch(rivalIdx,mode){
+ const r=RIVALS[rivalIdx];
+ G={mode,rivalIdx,rival:r,myLife:24,oppLife:r.life,round:0,over:false};
+ nextRound();
+}
+function nextRound(){
+ G.round++;G.deck=newDeck();G.myHand=G.deck.splice(0,5);G.oppHand=G.deck.splice(0,5);
+ G.myPan=[];G.oppPan=[];G.myStand=false;G.oppStand=false;G.sel=-1;G.turn="me";G.busy=false;
+ G.msg=`Round ${G.round} — ${G.rival.quip}`;render();
+}
+const panW=p=>p.reduce((a,c)=>a+weight(c),0);
+function cardHTML(c,cls,i){return `<div class="${cls} ${c.suit.id}" data-i="${i}"><div class="v">${c.v}</div><div class="s">${c.suit.sym}</div><div class="pw">${c.suit.name} · ${c.suit.pw}</div></div>`}
+function render(){
+ const mw=panW(G.myPan),ow=panW(G.oppPan),diff=mw-ow;
+ const tilt=Math.max(-9,Math.min(9,diff*0.85));
+ document.getElementById("beam").style.transform=`rotate(${tilt}deg)`;
+ document.getElementById("panL").style.transform=`translateY(${-tilt*4.4}px)`;
+ document.getElementById("panR").style.transform=`translateY(${tilt*4.4}px)`;
+ const mini=c=>`<div class="mini" style="color:${c.suit.col};transform:rotate(${(c.v%5-2)*4}deg)">${c.v}<small>${c.suit.sym}</small></div>`;
+ document.getElementById("panCardsL").innerHTML=G.oppPan.map(mini).join("");
+ document.getElementById("panCardsR").innerHTML=G.myPan.map(mini).join("");
+ const wl=document.getElementById("wtL"),wr=document.getElementById("wtR");
+ wl.innerHTML=`${ow}<small> / ${G.rival.limit}</small>`;wr.innerHTML=`${mw}<small> / 21</small>`;
+ wl.className="wt"+(ow>G.rival.limit?" over":"");wr.className="wt"+(mw>21?" over":"");
+ document.getElementById("labelL").textContent=G.rival.name+"'S PAN"+(G.oppStand?" · STOOD":"");
+ document.getElementById("oppName").textContent=G.rival.name+(G.mode==="ladder"?` · RIVAL ${G.rivalIdx+1}/8`:"");
+ document.getElementById("oppLife").textContent=G.oppLife;document.getElementById("myLife").textContent=G.myLife;
+ document.getElementById("oppBar").style.width=Math.max(0,G.oppLife/G.rival.life*100)+"%";
+ document.getElementById("myBar").style.width=Math.max(0,G.myLife/24*100)+"%";
+ document.getElementById("roundNo").textContent=G.round;
+ document.getElementById("oppHand").innerHTML=G.oppHand.map((c,i)=>cardHTML(c,"ocard",i)).join("");
+ document.getElementById("myHand").innerHTML=G.myHand.map((c,i)=>cardHTML(c,"card"+(i===G.sel?" sel":""),i)).join("");
+ document.querySelectorAll("#myHand .card").forEach(el=>el.onclick=()=>{if(G.turn!=="me"||G.busy||G.over)return;G.sel=+el.dataset.i;tone(660,.06);render()});
+ document.getElementById("msg").textContent=G.msg;
+ document.getElementById("standBtn").disabled=!(G.turn==="me"&&!G.busy&&!G.over);
+}
+function applySuit(card,who){
+ if(card.suit.id==="coin"){const hand=who==="me"?G.myHand:G.oppHand;if(G.deck.length&&hand.length<7)hand.push(G.deck.pop())}
+ if(card.suit.id==="leaf"){const pan=who==="me"?G.myPan:G.oppPan;if(pan.length>1)pan.splice(pan.length-2,1)}
+}
+function play(who,idx,target){ // target: "mine" | "theirs" relative to who
+ const hand=who==="me"?G.myHand:G.oppHand;
+ const card=hand.splice(idx,1)[0];
+ const myPan=who==="me"?G.myPan:G.oppPan, theirPan=who==="me"?G.oppPan:G.myPan;
+ (target==="mine"?myPan:theirPan).push(card);
+ applySuit(card,who);
+ if(G.deck.length&&hand.length<5)hand.push(G.deck.pop());
+ tone(target==="mine"?392:294,.14,"triangle",.16);setTimeout(()=>tone(196,.2,"sine",.1),90);
+ return card;
+}
+function endRound(reason){
+ const mw=panW(G.myPan),ow=panW(G.oppPan);let dmg=0,who=null;
+ if(reason==="myCrash"){who="opp";dmg=4+(mw-21)}
+ else if(reason==="oppCrash"){who="me";dmg=4+(ow-G.rival.limit)}
+ else if(mw>ow){who="me";dmg=Math.max(2,mw-ow)}
+ else if(ow>mw){who="opp";dmg=Math.max(2,ow-mw)}
+ if(who==="me")G.oppLife-=dmg;else if(who==="opp")G.myLife-=dmg;
+ G.msg=reason==="myCrash"?`💥 Your pan crashes at ${mw}! −${dmg} life.`
+   :reason==="oppCrash"?`💥 ${G.rival.name}'s pan crashes at ${ow}! −${dmg} life.`
+   :who==="me"?`⚖ Your ${mw} outweighs ${ow}. ${G.rival.name} −${dmg} life.`
+   :who==="opp"?`⚖ Their ${ow} outweighs your ${mw}. You −${dmg} life.`
+   :`⚖ Dead level at ${mw}. Nobody bleeds.`;
+ tone(who==="me"?784:220,.35,"triangle",.16);
+ G.busy=true;render();
+ setTimeout(()=>{
+   if(G.oppLife<=0)return matchEnd(true);
+   if(G.myLife<=0)return matchEnd(false);
+   nextRound();
+ },1900);
+}
+function checkEnd(){
+ const mw=panW(G.myPan),ow=panW(G.oppPan);
+ if(mw>21)return endRound("myCrash"),true;
+ if(ow>G.rival.limit)return endRound("oppCrash"),true;
+ if((G.myStand||!G.myHand.length)&&(G.oppStand||!G.oppHand.length))return endRound("weigh"),true;
+ return false;
+}
+function myPlay(target){
+ if(G.turn!=="me"||G.busy||G.over||G.sel<0){if(G.sel<0){G.msg="Pick a card first — then choose a pan.";render()}return}
+ const c=play("me",G.sel,target);G.sel=-1;
+ G.msg=`You drop ${c.v}${c.suit.sym} on ${target==="mine"?"your":"their"} pan.`;
+ render();if(checkEnd())return;
+ G.turn="opp";setTimeout(aiTurn,750);
+}
+function aiTurn(){
+ if(G.over)return;
+ const ow=panW(G.oppPan),mw=panW(G.myPan),lim=G.rival.limit;
+ const smart=rnd()<G.rival.skill;
+ let best=null;
+ const options=[];
+ G.oppHand.forEach((c,i)=>{
+   options.push({i,target:"mine",score:-(Math.abs((lim-1)-(ow+weight(c))))+(ow+weight(c)>lim?-100:0)});
+   options.push({i,target:"theirs",score:(mw+weight(c)>21?60:-(21-(mw+weight(c))))});
+ });
+ options.sort((a,b)=>b.score-a.score);
+ const standScore=ow>=lim-2||(ow>mw&&G.myStand)?8:-50;
+ if(!G.oppHand.length||(smart&&standScore>=(options[0]?.score??-99))||(!smart&&ow>=lim-3&&rnd()<.5)){
+   G.oppStand=true;G.msg=`${G.rival.name} stands at ${ow}.`;tone(330,.15);
+ }else{
+   const pick=smart?options[0]:options[Math.floor(rnd()*Math.min(4,options.length))];
+   const c=play("opp",pick.i,pick.target);
+   G.msg=`${G.rival.name} drops ${c.v}${c.suit.sym} on ${pick.target==="mine"?"their":"YOUR"} pan.`;
+ }
+ render();if(checkEnd())return;
+ if(G.myStand||!G.myHand.length){G.turn="opp";setTimeout(aiTurn,750)}
+ else G.turn="me",render();
+}
+document.getElementById("panR").onclick=()=>myPlay("mine");
+document.getElementById("panL").onclick=()=>myPlay("theirs");
+document.getElementById("standBtn").onclick=()=>{
+ if(G.turn!=="me"||G.busy||G.over)return;
+ G.myStand=true;G.sel=-1;G.msg=`You stand at ${panW(G.myPan)}. The beam settles…`;tone(440,.18);render();
+ if(checkEnd())return;G.turn="opp";setTimeout(aiTurn,750);
+};
+document.getElementById("soundBtn").onclick=e=>{sound=!sound;e.target.textContent=sound?"SOUND ON":"SOUND OFF"};
+document.addEventListener("keydown",e=>{
+ if(!G||G.over)return;
+ if(e.key>="1"&&e.key<="7"){const i=+e.key-1;if(G.myHand[i]){G.sel=i;render()}}
+ else if(e.key==="ArrowRight")myPlay("mine");
+ else if(e.key==="ArrowLeft")myPlay("theirs");
+ else if(e.key.toLowerCase()==="s")document.getElementById("standBtn").click();
+});
+function overlay(html){const o=document.getElementById("overlay");o.innerHTML=html;o.classList.remove("hidden")}
+function hideOverlay(){document.getElementById("overlay").classList.add("hidden")}
+function titleScreen(){
+ overlay(`<h1>TIPSCALE</h1>
+ <h2>Every card you play <b>drops onto the brass scale</b> — your pan or your rival's.
+ Heavier pan wins the round. Past <b>21</b>, the pan crashes to the table.</h2>
+ <div class="rules">
+  <div><b>⚓ ANCHOR</b><br>weighs +2 more<br><b>🪶 FEATHER</b><br>weighs 2 less</div>
+  <div><b>◉ COIN</b><br>draw a card<br><b>❧ LEAF</b><br>sheds your pan's top card</div>
+  <div><b>40 cards · 8 rivals</b><br>Poison their pan past the limit, or stand and let the beam decide.</div>
+ </div>
+ <div id="ladder">${RIVALS.map((r,i)=>`<span>${i+1}. ${r.name}</span>`).join("")}</div>
+ <div><button onclick="begin('ladder')">⚖ CLIMB THE LADDER — 8 RIVALS</button>
+ <button onclick="begin('duel')">DUEL THE ASSAYER</button>
+ <button onclick="begin('daily')">DAILY SCALE</button></div>`);
+}
+function begin(mode){
+ hideOverlay();
+ if(mode==="daily"){const d=new Date();seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();startMatch(5,"daily")}
+ else if(mode==="duel")startMatch(6,"duel");
+ else startMatch(0,"ladder");
+}
+function matchEnd(won){
+ G.over=true;render();
+ if(won&&G.mode==="ladder"&&G.rivalIdx<7){
+   overlay(`<h1 style="font-size:58px">⚖ ${G.rival.name} TIPS OVER</h1>
+   <h2>The beam settles in your favour. Next on the ladder:
+   <b>${RIVALS[G.rivalIdx+1].name}</b> — ${RIVALS[G.rivalIdx+1].quip}</h2>
+   <div id="ladder">${RIVALS.map((r,i)=>`<span class="${i<=G.rivalIdx?"done":i===G.rivalIdx+1?"on":""}">${i+1}. ${r.name}</span>`).join("")}</div>
+   <button onclick="hideOverlay();startMatch(${G.rivalIdx+1},'ladder')">FACE ${RIVALS[G.rivalIdx+1].name} →</button>`);
+   tone(880,.4,"triangle",.16);return;
+ }
+ overlay(won?`<h1>⚖ THE SCALE BOWS TO YOU</h1>
+   <h2>${G.mode==="ladder"?"All 8 rivals weighed, found wanting, and tipped. You are the Grand Assayer now.":G.rival.name+" crashes to the table. The beam is yours."}</h2>
+   <button onclick="titleScreen()">WEIGH AGAIN</button>`
+  :`<h1 style="color:#ff6b57">💥 YOUR PAN CRASHES</h1>
+   <h2>${G.rival.name} watches the beam settle. “${G.rival.quip}”</h2>
+   <button onclick="titleScreen()">TIP IT BACK — REMATCH</button>`);
+ tone(won?1046:147,.5,"triangle",.18);
+}
+// Screenshot states: real game states, seeded.
+const shot=q.get("shot");
+if(shot==="title"){startMatch(6,"duel");titleScreen()}
+else if(shot==="win"){startMatch(6,"duel");G.oppLife=0;G.myLife=17;G.myPan=[{v:9,suit:SUITS[0]},{v:8,suit:SUITS[2]}];G.oppPan=[{v:10,suit:SUITS[0]},{v:10,suit:SUITS[2]},{v:4,suit:SUITS[1]}];G.msg="💥 Their pan crashes at 24!";render();matchEnd(true)}
+else if(shot==="loss"){startMatch(6,"duel");G.myLife=0;G.oppLife=13;G.myPan=[{v:10,suit:SUITS[0]},{v:9,suit:SUITS[2]},{v:3,suit:SUITS[3]}];G.oppPan=[{v:9,suit:SUITS[2]},{v:8,suit:SUITS[3]}];G.msg="💥 Your pan crashes at 24!";render();matchEnd(false)}
+else if(shot==="play"){
+ startMatch(6,"duel");G.round=3;G.myLife=17;G.oppLife=13;
+ G.myPan=[{v:9,suit:SUITS[0]},{v:6,suit:SUITS[2]}];           // 11+6=17
+ G.oppPan=[{v:8,suit:SUITS[3]},{v:4,suit:SUITS[1]}];          // 8+2=10
+ G.myHand=[{v:4,suit:SUITS[0]},{v:10,suit:SUITS[1]},{v:7,suit:SUITS[2]},{v:3,suit:SUITS[3]},{v:9,suit:SUITS[1]}];
+ G.oppHand=[{v:10,suit:SUITS[0]},{v:5,suit:SUITS[2]},{v:2,suit:SUITS[1]},{v:8,suit:SUITS[3]},{v:6,suit:SUITS[0]}];
+ G.sel=0;G.msg="Your pan sinks at 17 — feed theirs, or stand?";
+ render();
+}
+else{startMatch(0,"ladder");titleScreen()}
+</script></body></html>
