@@ -1,4 +1,4 @@
-# TIPSCALE — every card tips the brass scale
+# TIPSCALE — feed their pan past 21 and crash it
 
 [![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/ragnardellinger/tipscale/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
