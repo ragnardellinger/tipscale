@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIPSCALE — every card tips the brass scale</title>
+<title>TIPSCALE — feed their pan past 21 and crash it</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b1e24;color:#f3e9d2;font-family:Georgia,'Times New Roman',serif;overflow:hidden;height:100vh}
-#app{height:100vh;display:flex;flex-direction:column;background:radial-gradient(1100px 620px at 50% 38%,#17414d 0%,#0e2a33 55%,#08181e 100%)}
-header{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:2px solid #b08a3e66;background:#08181ecc}
-.logo{font-size:30px;letter-spacing:4px;color:#e8c476;font-weight:bold}
+#app{height:100vh;display:flex;flex-direction:column;background:radial-gradient(1200px 680px at 50% 36%,#2a6b74 0%,#17414d 52%,#0a2029 100%)}
+header{display:flex;align-items:center;gap:18px;padding:6px 22px;border-bottom:2px solid #b08a3e66;background:#08181ecc}
+.logo{font-size:34px;letter-spacing:4px;color:#e8c476;font-weight:bold}
 .logo small{display:block;font-size:11px;letter-spacing:2px;color:#9fc4bd;font-weight:normal}
 .fighter{flex:1}
 .fighter .nm{font-size:15px;letter-spacing:1px}
@@ -15,16 +15,16 @@ header{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#c0392b,#e8c476);transition:width .5s}
 .fighter.r{text-align:right}.fighter.r .bar i{background:linear-gradient(90deg,#e8c476,#2e9e7b);margin-left:auto}
 .life{font-size:22px;color:#e8c476;font-weight:bold}
-#oppHand{display:flex;justify-content:center;gap:10px;padding:10px 0 2px;min-height:118px}
+#oppHand{display:flex;justify-content:center;gap:10px;padding:6px 0 0;min-height:104px}
 #stage{flex:1;position:relative;min-height:300px}
-#beamWrap{position:absolute;left:50%;top:8px;width:760px;height:250px;margin-left:-380px}
+#beamWrap{position:absolute;left:50%;top:2px;width:920px;height:262px;margin-left:-460px}
 #beam{position:absolute;left:30px;right:30px;top:34px;height:10px;border-radius:5px;background:linear-gradient(180deg,#f0d48a,#a67c2e);transform-origin:50% 50%;transition:transform .8s cubic-bezier(.34,1.4,.5,1);box-shadow:0 3px 8px #000a}
 #beam:before,#beam:after{content:"";position:absolute;top:-7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#a67c2e)}
 #beam:before{left:-8px}#beam:after{right:-8px}
 #pillar{position:absolute;left:50%;top:20px;width:16px;height:190px;margin-left:-8px;background:linear-gradient(90deg,#8a6420,#e8c476,#8a6420);border-radius:6px}
 #pivot{position:absolute;left:50%;top:16px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0bc,#b08a3e 70%);border:3px solid #6e4f14;z-index:3}
 #base{position:absolute;left:50%;bottom:6px;width:300px;height:26px;margin-left:-150px;background:linear-gradient(180deg,#b08a3e,#6e4f14);border-radius:8px 8px 4px 4px}
-.pan{position:absolute;top:44px;width:250px;text-align:center;transition:transform .8s cubic-bezier(.34,1.4,.5,1);cursor:pointer}
+.pan{position:absolute;top:44px;width:290px;text-align:center;transition:transform .8s cubic-bezier(.34,1.4,.5,1);cursor:pointer}
 .pan.left{left:0}.pan.right{right:0}
 .chains{height:74px;position:relative}
 .chains:before,.chains:after{content:"";position:absolute;top:0;width:4px;height:84px;background:#e8c476;opacity:.95}
@@ -34,12 +34,12 @@ header{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:
 .panCards{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:flex-end}
 .mini{width:44px;height:62px;margin:0 -7px;background:#fdf6e0;color:#20303a;border-radius:6px;border:2px solid #b08a3e;font-weight:bold;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 6px #0009}
 .mini small{font-size:15px}
-.wt{font-size:54px;font-weight:bold;color:#ffe9a8;text-shadow:0 3px 0 #6e4f14,0 6px 14px #000;margin-top:2px;line-height:1}
-.wt.over{color:#ff6b57}.wt small{font-size:16px;color:#9fc4bd;letter-spacing:2px}
+.wt{font-size:68px;font-weight:bold;color:#ffe9a8;text-shadow:0 3px 0 #6e4f14,0 6px 14px #000;margin-top:2px;line-height:1}
+.wt.over{color:#ff6b57}.wt.danger{color:#ffb03a;text-shadow:0 0 22px #ff5a2a,0 3px 0 #6e4f14}.wt small{font-size:16px;color:#9fc4bd;letter-spacing:2px}
 .panLabel{font-size:13px;letter-spacing:3px;color:#9fc4bd}
-#msg{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:21px;color:#ffe9a8;background:#08181ed9;border:1px solid #b08a3e;border-radius:20px;padding:6px 22px;white-space:nowrap}
-#myHand{display:flex;justify-content:center;gap:14px;padding:8px 0 4px;min-height:172px}
-.card{width:112px;height:158px;background:linear-gradient(160deg,#fffaf0,#f3e5c3);color:#20303a;border-radius:12px;border:3px solid #b08a3e;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 16px #000a;padding:8px}
+#msg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:21px;font-weight:bold;color:#fff3cf;background:#5a1608e6;border:2px solid #ffb03a;border-radius:20px;padding:7px 26px;white-space:nowrap;box-shadow:0 0 24px #ff5a2a66}
+#myHand{display:flex;justify-content:center;gap:14px;padding:6px 0 2px;min-height:178px}
+.card{width:122px;height:166px;background:linear-gradient(160deg,#fffaf0,#f3e5c3);color:#20303a;border-radius:12px;border:3px solid #b08a3e;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 16px #000a;padding:8px}
 .card:hover{transform:translateY(-14px) rotate(-1deg)}
 .card.sel{transform:translateY(-22px);border-color:#ffe9a8;box-shadow:0 0 0 4px #e8c476,0 16px 24px #000c}
 .card .v{font-size:44px;font-weight:bold;line-height:1}
@@ -49,11 +49,11 @@ header{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:
 .ocard{width:74px;height:104px;background:linear-gradient(160deg,#fffaf0,#e9d9b4);color:#20303a;border-radius:9px;border:2px solid #b08a3e;padding:5px;box-shadow:0 6px 12px #000a}
 .ocard .v{font-size:28px;font-weight:bold;line-height:1}.ocard .s{font-size:22px}
 .ocard .pw{font-size:9px;font-family:Verdana,sans-serif;background:#20303a;color:#ffe9a8;border-radius:4px;text-align:center;padding:2px;margin-top:3px}
-footer{display:flex;justify-content:center;gap:14px;align-items:center;padding:8px 0 14px}
+footer{display:flex;justify-content:center;gap:14px;align-items:center;padding:5px 0 9px}
 button{font-family:Georgia,serif;font-size:18px;letter-spacing:1px;background:linear-gradient(180deg,#e8c476,#a67c2e);color:#241a05;border:2px solid #6e4f14;border-radius:10px;padding:10px 26px;cursor:pointer;font-weight:bold}
 button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}
 .hint{color:#9fc4bd;font-size:14px}
-.overlay{position:absolute;inset:0;background:#06141ae8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;text-align:center;padding:20px}
+.overlay{position:absolute;inset:0;background:#0a2e3ad9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;text-align:center;padding:20px}
 .overlay h1{font-size:84px;letter-spacing:10px;color:#e8c476;text-shadow:0 4px 0 #6e4f14,0 10px 30px #000}
 .overlay h2{font-size:26px;color:#f3e9d2;font-weight:normal;max-width:820px;line-height:1.45}
 .overlay .rules{display:flex;gap:14px}
@@ -69,7 +69,7 @@ button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}
 <header>
  <div class="fighter"><div class="nm" id="oppName">THE ASSAYER</div><div class="bar"><i id="oppBar"></i></div></div>
  <div class="life" id="oppLife">24</div>
- <div class="logo">TIPSCALE<small>EVERY CARD TIPS THE BRASS SCALE</small></div>
+ <div class="logo">TIPSCALE<small>FEED THEIR PAN PAST 21 — CRASH IT</small></div>
  <div class="life" id="myLife">24</div>
  <div class="fighter r"><div class="nm">YOU · ROUND <span id="roundNo">1</span></div><div class="bar"><i id="myBar"></i></div></div>
 </header>
@@ -136,16 +136,16 @@ const panW=p=>p.reduce((a,c)=>a+weight(c),0);
 function cardHTML(c,cls,i){return `<div class="${cls} ${c.suit.id}" data-i="${i}"><div class="v">${c.v}</div><div class="s">${c.suit.sym}</div><div class="pw">${c.suit.name} · ${c.suit.pw}</div></div>`}
 function render(){
  const mw=panW(G.myPan),ow=panW(G.oppPan),diff=mw-ow;
- const tilt=Math.max(-9,Math.min(9,diff*0.85));
+ const tilt=Math.max(-13,Math.min(13,diff*1.15));
  document.getElementById("beam").style.transform=`rotate(${tilt}deg)`;
- document.getElementById("panL").style.transform=`translateY(${-tilt*4.4}px)`;
- document.getElementById("panR").style.transform=`translateY(${tilt*4.4}px)`;
+ document.getElementById("panL").style.transform=`translateY(${-tilt*5.4}px)`;
+ document.getElementById("panR").style.transform=`translateY(${tilt*5.4}px)`;
  const mini=c=>`<div class="mini" style="color:${c.suit.col};transform:rotate(${(c.v%5-2)*4}deg)">${c.v}<small>${c.suit.sym}</small></div>`;
  document.getElementById("panCardsL").innerHTML=G.oppPan.map(mini).join("");
  document.getElementById("panCardsR").innerHTML=G.myPan.map(mini).join("");
  const wl=document.getElementById("wtL"),wr=document.getElementById("wtR");
  wl.innerHTML=`${ow}<small> / ${G.rival.limit}</small>`;wr.innerHTML=`${mw}<small> / 21</small>`;
- wl.className="wt"+(ow>G.rival.limit?" over":"");wr.className="wt"+(mw>21?" over":"");
+ wl.className="wt"+(ow>G.rival.limit?" over":ow>=G.rival.limit-2?" danger":"");wr.className="wt"+(mw>21?" over":mw>=19?" danger":"");
  document.getElementById("labelL").textContent=G.rival.name+"'S PAN"+(G.oppStand?" · STOOD":"");
  document.getElementById("oppName").textContent=G.rival.name+(G.mode==="ladder"?` · RIVAL ${G.rivalIdx+1}/8`:"");
  document.getElementById("oppLife").textContent=G.oppLife;document.getElementById("myLife").textContent=G.myLife;
@@ -291,11 +291,11 @@ else if(shot==="win"){startMatch(6,"duel");G.oppLife=0;G.myLife=17;G.myPan=[{v:9
 else if(shot==="loss"){startMatch(6,"duel");G.myLife=0;G.oppLife=13;G.myPan=[{v:10,suit:SUITS[0]},{v:9,suit:SUITS[2]},{v:3,suit:SUITS[3]}];G.oppPan=[{v:9,suit:SUITS[2]},{v:8,suit:SUITS[3]}];G.msg="💥 Your pan crashes at 24!";render();matchEnd(false)}
 else if(shot==="play"){
  startMatch(6,"duel");G.round=3;G.myLife=17;G.oppLife=13;
- G.myPan=[{v:9,suit:SUITS[0]},{v:6,suit:SUITS[2]}];           // 11+6=17
- G.oppPan=[{v:8,suit:SUITS[3]},{v:4,suit:SUITS[1]}];          // 8+2=10
- G.myHand=[{v:4,suit:SUITS[0]},{v:10,suit:SUITS[1]},{v:7,suit:SUITS[2]},{v:3,suit:SUITS[3]},{v:9,suit:SUITS[1]}];
+ G.myPan=[{v:9,suit:SUITS[0]},{v:9,suit:SUITS[2]}];           // 11+9=20, one from crash
+ G.oppPan=[{v:8,suit:SUITS[3]},{v:6,suit:SUITS[2]}];          // 8+6=14
+ G.myHand=[{v:10,suit:SUITS[1]},{v:4,suit:SUITS[0]},{v:7,suit:SUITS[2]},{v:3,suit:SUITS[3]},{v:9,suit:SUITS[1]}];
  G.oppHand=[{v:10,suit:SUITS[0]},{v:5,suit:SUITS[2]},{v:2,suit:SUITS[1]},{v:8,suit:SUITS[3]},{v:6,suit:SUITS[0]}];
- G.sel=0;G.msg="Your pan sinks at 17 — feed theirs, or stand?";
+ G.sel=0;G.msg="20 vs 14 — drop the 10🪶 on THEIR pan and crash it?";
  render();
 }
 else{startMatch(0,"ladder");titleScreen()}
